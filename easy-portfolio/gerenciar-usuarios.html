@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Usuários</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style-gerenciar.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <h1>Gerenciamento de Usuários</h1>
+                <button id="add-user-btn" class="add-btn">+ Adicionar Usuário</button>
+            </div>
+            <a href="index.html" class="back-link">← Voltar para o Início</a>
+        </header>
+        <main>
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="search" id="user-search-input" placeholder="Buscar por nome ou email...">
+            </div>
+            <div class="user-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort-by="name">Nome <span class="sort-indicator"></span></th>
+                            <th class="sortable" data-sort-by="email">Email <span class="sort-indicator"></span></th>
+                            <th class="sortable" data-sort-by="role">Função (Role) <span class="sort-indicator"></span></th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-list-body">
+                        <!-- Linhas de usuário serão inseridas aqui pelo JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="pagination-controls" class="pagination-controls">
+                <button id="prev-page-btn" disabled>&laquo; Anterior</button>
+                <span id="page-info">Página 1 de 1</span>
+                <button id="next-page-btn" disabled>Próxima &raquo;</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para Editar Função do Usuário -->
+    <div id="edit-user-role-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-user-role-modal" class="close-btn">&times;</span>
+            <h3>Editar Função do Usuário</h3>
+            <p>Usuário: <strong id="editing-user-email"></strong></p>
+            <form id="edit-user-role-form">
+                <label for="user-role-select">Nova Função:</label>
+                <select id="user-role-select" name="role">
+                    <option value="adm">Administrador</option>
+                    <option value="producao">Produção</option>
+                    <option value="expedicao">Expedição</option>
+                    <option value="entregas">Entregas</option>
+                    <option value="transportadora">Transportadora</option>
+                </select>
+                <button type="submit">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Adicionar Novo Usuário -->
+    <div id="add-user-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-add-user-modal" class="close-btn">&times;</span>
+            <h3>Adicionar Novo Usuário</h3>
+            <form id="add-user-form">
+                <label for="new-user-nome">Nome:</label>
+                <input type="text" id="new-user-nome" name="nome" required>
+
+                <label for="new-user-sobrenome">Sobrenome:</label>
+                <input type="text" id="new-user-sobrenome" name="sobrenome">
+
+                <label for="new-user-email">Email:</label>
+                <input type="email" id="new-user-email" name="email" required>
+
+                <label for="new-user-password">Senha:</label>
+                <input type="password" id="new-user-password" name="password" required>
+
+                <label for="new-user-role">Função:</label>
+                <select id="new-user-role" name="role" required>
+                    <option value="producao">Produção</option>
+                    <option value="adm">Administrador</option>
+                </select>
+                <div id="add-user-message" class="form-message"></div>
+                <button type="submit">Criar Usuário</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Resetar Senha do Usuário -->
+    <div id="reset-password-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Resetar Senha</h3>
+            <p>Usuário: <strong id="resetting-user-email"></strong></p>
+            <form id="reset-password-form">
+                <label for="new-password">Nova Senha:</label>
+                <input type="password" id="new-password" required>
+
+                <label for="confirm-new-password">Confirmar Nova Senha:</label>
+                <input type="password" id="confirm-new-password" required>
+
+                <div id="reset-password-message" class="form-message"></div>
+                <button type="submit">Salvar Nova Senha</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <img src="imagens/logo (2).png" alt="Logo Secundário">
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="gerenciar-usuarios.js"></script>
+</body>
+</html>

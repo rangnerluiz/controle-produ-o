@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Portfolio - Expedição</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'><path fill='none' stroke='%23d3fc00' stroke-width='25' stroke-linecap='round' stroke-linejoin='round' d='M296 160H180.6l42.6-129.8C227.2 15 215.7 0 200 0H56C44 0 33.8 8.9 32.2 20.8l-32 240C-1.7 275.2 9.5 288 24 288h118.7L96.6 482.5c-3.6 15.2 8 29.5 23.3 29.5 8.4 0 16.4-4.4 20.8-12l176-304c9.3-15.9-2.2-36-20.7-36z'/></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Adiciona a biblioteca Chart.js de forma não bloqueante -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos para o Cabeçalho */
+        .main-header {
+            background-color: #000000; /* Fundo preto */
+            border-bottom: 2px solid #d3fc00; /* Linha inferior na cor de destaque */
+            padding: 12px 20px; /* Aumenta o espaçamento vertical para deixar o cabeçalho maior */
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Estilos para o Rodapé */
+        .site-footer {
+            background-color: #000000; /* Fundo preto, igual ao cabeçalho */
+            border-top: 2px solid #d3fc00; /* Linha superior na cor de destaque */
+            padding: 12px 20px; /* Espaçamento consistente com o cabeçalho */
+        }
+
+        .footer-content {
+            max-width: 1200px; /* Mantém o alinhamento com o conteúdo do cabeçalho */
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Garante que a área principal possa centralizar o conteúdo verticalmente */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow: hidden; /* Impede que a barra de rolagem apareça */
+        }
+
+        main.container {
+            flex-grow: 1; /* Permite que a área principal preencha o espaço vertical disponível */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        /* Estilos para o conteúdo da página interna */
+        .page-content {
+            background-color: #1a1d21;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid #4a4a4a;
+            width: 100%;
+            max-width: 1200px;
+            text-align: left;
+        }
+
+        .page-content h1 {
+            color: #d3fc00;
+            border-bottom: 1px solid #4a4a4a;
+            padding-bottom: 1rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-content p {
+            line-height: 1.6;
+        }
+
+        /* Estilo para a foto de perfil no menu */
+        .profile-picture {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover; /* Garante que a imagem preencha o círculo sem distorcer */
+            border: 2px solid #d3fc00; /* Borda de destaque opcional */
+            background-color: #333; /* Cor de fundo caso a imagem não carregue */
+        }
+
+        /* --- Editor de Foto de Perfil no Modal --- */
+        .profile-picture-editor {
+            position: relative;
+            width: 120px; /* Tamanho maior para o modal */
+            height: 120px;
+            margin: 0 auto 1.5rem; /* Centraliza o editor */
+        }
+
+        #modal-profile-picture {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #d3fc00;
+        }
+
+        /* Container para o Cropper.js */
+        .cropper-container {
+            max-height: 40vh; /* Limita a altura do editor de imagem */
+            margin-bottom: 1rem;
+        }
+
+        .upload-label {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background-color: #d3fc00;
+            color: #121212; /* Cor escura para contraste */
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid #1a1d21; /* Borda para separar do fundo */
+            transition: transform 0.2s ease;
+        }
+
+        .upload-label:hover {
+            transform: scale(1.15);
+        }
+
+        .visually-hidden { /* Para esconder o input de arquivo de forma acessível */
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+        <div class="header-logo">
+            <a href="index.html" aria-label="Página Inicial"><img src="imagens/logo.png" alt="Logo Easy Portfolio"></a>
+        </div>
+    </header>
+
+    <nav id="main-menu" class="main-menu">
+        <ul>
+            <li class="user-info-menu">
+                <button type="button" id="edit-profile-btn" class="user-info-button">
+                    <img id="user-profile-picture" src="imagens/avatar-placeholder.png" alt="Foto do perfil" class="profile-picture">
+                    <div class="user-details">
+                        <span id="user-display-name">Carregando...</span>
+                        <small id="user-display-role"></small>
+                    </div>
+                </button>
+            </li>
+            <li><a href="index.html">Home <i class="fas fa-home" aria-hidden="true"></i></a></li>
+            <li id="dashboard-link" class="hidden"><a href="dashboard.html">Painel de Controle <i class="fas fa-tachometer-alt" aria-hidden="true"></i></a></li>
+            <li id="activity-log-link" class="hidden"><a href="log-atividades.html">Log de Atividades <i class="fas fa-clipboard-list" aria-hidden="true"></i></a></li>
+            <li id="manage-users-link" class="hidden"><a href="gerenciar-usuarios.html">Gerenciar Usuários <i class="fas fa-users-cog" aria-hidden="true"></i></a></li>
+            <li class="menu-item-separator"><a href="#">Suporte <i class="fas fa-headset" aria-hidden="true"></i></a></li>
+            <li><a href="#">Configuração <i class="fas fa-cog" aria-hidden="true"></i></a></li>
+            <li class="menu-item-separator">
+                <button type="button" id="logout-btn">Sair <i class="fas fa-sign-out-alt" aria-hidden="true"></i></button>
+            </li>
+        </ul>
+    </nav>
+
+    <div id="page-overlay" class="page-overlay"></div>
+
+    <main class="container">
+        <section class="page-content">
+            <h1>Painel de Expedição</h1>
+            <p>Este é o espaço para o conteúdo detalhado sobre a Expedição. Aqui você pode adicionar listas de pedidos, status de empacotamento e outras informações relevantes.</p>
+        </section>
+    </main>
+
+    <!-- Modal para Editar Perfil (Estrutura básica mantida) -->
+    <div id="edit-profile-modal" class="modal" role="dialog" aria-labelledby="edit-profile-title" aria-modal="true">
+        <div class="modal-content">
+            <button type="button" class="close-btn" aria-label="Fechar modal">&times;</button>
+            <h3 id="edit-profile-title">Meus Dados</h3>
+            <form id="edit-profile-form">
+                <div class="profile-picture-editor">
+                    <img id="modal-profile-picture" src="imagens/avatar-placeholder.png" alt="Sua foto de perfil" class="profile-picture">
+                    <label for="profile-picture-upload" class="upload-label" title="Alterar foto">
+                        <i class="fas fa-camera"></i>
+                    </label>
+                    <input type="file" id="profile-picture-upload" accept="image/png, image/jpeg" class="visually-hidden">
+                </div>
+
+                <label for="profile-email">Email:</label>
+                <input type="email" id="profile-email" disabled>
+
+                <label for="profile-nome">Nome:</label>
+                <input type="text" id="profile-nome" required>
+
+                <label for="profile-sobrenome">Sobrenome:</label>
+                <input type="text" id="profile-sobrenome">
+
+                <label for="profile-contato">Contato (Telefone):</label>
+                <input type="tel" id="profile-contato">
+
+                <button type="button" id="show-password-change-btn" class="secondary-button" aria-controls="password-change-fields">Alterar Senha</button>
+                <div id="password-change-fields" class="hidden">
+                    <label for="profile-old-password">Senha Atual:</label>
+                    <input type="password" id="profile-old-password" autocomplete="current-password">
+
+                    <label for="profile-new-password">Nova Senha:</label>
+                    <input type="password" id="profile-new-password" autocomplete="new-password">
+
+                    <label for="profile-confirm-password">Confirmar Nova Senha:</label>
+                    <input type="password" id="profile-confirm-password" autocomplete="new-password">
+                </div>
+
+                <div id="profile-message" class="form-message"></div>
+                <button type="button" id="confirm-crop-btn" class="primary-button" style="display: none;">Confirmar Recorte</button>
+                <button type="submit" class="primary-button">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <img src="imagens/logo (2).png" alt="Logo secundário Easy Portfolio" class="site-logo-bottom">
+            <p>&copy; 2024 Easy Portfolio. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="auth.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="profile-modal.js" defer></script>
+
+</body>
+</html>

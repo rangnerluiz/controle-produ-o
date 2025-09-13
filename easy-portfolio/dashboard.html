@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Controle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style-dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="dashboard-title">Painel de Controle</h1>
+            <a href="index.html" class="back-link">← Voltar para o Início</a>
+        </header>
+        <main>
+            <div class="dashboard-layout">
+                <div class="dashboard-main-column">
+                    <div class="chart-card">
+                        <h3 id="chart-title">Atividades nos Últimos 7 Dias</h3>
+                        <canvas id="activity-chart"></canvas>
+                    </div>
+                </div>
+                <div class="dashboard-sidebar-column">
+                    <div class="stat-card">
+                        <h3>Total de Usuários</h3>
+                        <p id="user-count" class="stat-number">0</p>
+                    </div>
+                    <div class="recent-logs-container">
+                        <h3 id="logs-title">Atividades Recentes</h3>
+                        <div id="recent-logs-list" class="log-list">
+                            <p>Carregando...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

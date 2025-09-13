@@ -1,0 +1,627 @@
+/*
+  EASY PORTFOLIO - FOLHA DE ESTILOS PRINCIPAL
+  -------------------------------------------
+  Versão: 1.2
+  Descrição: Estilos globais, layout, componentes e animações para o site.
+*/
+
+/* ==========================================================================
+   1. VARIÁVEIS GLOBAIS E RESET
+   ========================================================================== */
+/* Estilos Globais e Reset */
+:root {
+    --cor-fundo-escuro: #121212;
+    --cor-superficie-escura: #1e1e1e;
+    --cor-borda-escura: #333;
+    --cor-texto-principal: #e0e0e0;
+    --cor-texto-secundario: #a0a0a0;
+    --cor-primaria: #d3fc00; /* Cor de destaque principal */
+    --sombra-padrao: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden; /* Impede a rolagem horizontal indesejada */
+    background-color: var(--cor-fundo-escuro);
+    color: var(--cor-texto-principal);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. LAYOUT PRINCIPAL (HEADER, MAIN, FOOTER)
+   ========================================================================== */
+
+/* Cabeçalho */
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background-color: var(--cor-superficie-escura);
+    box-shadow: var(--sombra-padrao);
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    opacity: 0;
+    animation: fadeInUp 0.5s ease-out 0.1s forwards;
+}
+
+.container {
+    padding: 2rem;
+    flex: 1; /* Faz o conteúdo principal crescer e empurrar o rodapé para baixo */
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.site-footer {
+    text-align: center;
+    padding: calc(2rem + 5px) 2rem 5px; /* Aumenta o espaçamento superior e define a distância da base */
+    opacity: 0;
+    animation: fadeInUp 0.5s ease-out 0.7s forwards;
+}
+
+/* ==========================================================================
+   3. COMPONENTES DE NAVEGAÇÃO (MENU, SUB-MENU, OVERLAY)
+   ========================================================================== */
+.menu-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-right: 20px;
+    color: #FFFFFF; /* Cor branca nativa */
+    transition: color 0.2s ease-in-out; /* Adiciona uma transição suave */
+}
+
+.menu-toggle:hover {
+    color: #d3fc00; /* Cor ao passar o mouse */
+}
+
+.header-logo img {
+    display: block; /* Remove espaço extra abaixo da imagem */
+    height: 32px;
+}
+
+/* Menu Lateral */
+.main-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background-color: var(--cor-superficie-escura);
+    box-shadow: 4px 0px 15px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    list-style: none;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.35s ease-in-out, visibility 0.35s ease-in-out;
+}
+
+.main-menu.is-open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.main-menu ul {
+    list-style: none;
+}
+
+.main-menu li a,
+.main-menu li button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 25px;
+    color: #f0f0f0;
+    text-decoration: none;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    border-left: 4px solid transparent; /* Borda para o efeito de hover */
+    transition: all 0.3s ease-in-out; /* Animação suave */
+}
+
+.main-menu li a:hover,
+.main-menu li button:hover {
+    color: var(--cor-primaria); /* Cor do texto em destaque */
+    border-left-color: var(--cor-primaria); /* Mostra a borda */
+    transform: translateX(10px); /* Animação de expansão */
+}
+
+/* Cor específica para o botão Sair */
+#logout-btn:hover {
+    color: #ff2828; /* Cor do texto vermelha */
+    border-left-color: #ff2828; /* Borda vermelha */
+}
+
+/* --- Sub-menu Expansível --- */
+.main-menu .has-submenu > a {
+    justify-content: space-between;
+}
+
+.submenu-indicator {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease-in-out;
+}
+
+.main-menu .has-submenu.submenu-open > a .submenu-indicator {
+    transform: rotate(180deg);
+}
+
+.submenu {
+    list-style: none;
+    padding-left: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.has-submenu.submenu-open .submenu {
+    max-height: 500px;
+}
+
+.submenu li a {
+    padding-left: 50px;
+    font-size: 0.9rem;
+}
+
+/* --- Informações do Usuário no Menu --- */
+.user-info-button {
+    font-weight: bold;
+}
+
+.user-info-button i {
+    font-size: 2.5rem;
+    color: var(--cor-primaria);
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-item-separator {
+    border-top: 1px solid var(--cor-borda-escura);
+}
+
+/* ==========================================================================
+   4. COMPONENTES DE CONTEÚDO (CARDS, PÁGINAS INTERNAS)
+   ========================================================================== */
+
+/* --- Overlay (Fundo escurecido para o menu) --- */
+/* Overlay */
+.page-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease-in-out, visibility 0.35s ease-in-out;
+}
+
+.page-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --- Mensagem de Boas-Vindas (Página Inicial) --- */
+#welcome-message {
+    text-align: center;
+    opacity: 0;
+    animation: fadeInUp 0.5s ease-out 0.3s forwards;
+}
+
+/* --- Conteúdo das Páginas Internas (Produção, etc.) --- */
+.page-content {
+    background-color: var(--cor-superficie-escura);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid var(--cor-borda-escura);
+    width: 100%;
+    text-align: left;
+}
+
+.page-content h1 {
+    color: var(--cor-primaria);
+    border-bottom: 1px solid var(--cor-borda-escura);
+    padding-bottom: 1rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+.page-content p {
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   5. COMPONENTES INTERATIVOS (MODAL, FORMULÁRIOS, BOTÕES)
+   ========================================================================== */
+
+/* --- Modal --- */
+/* Modal */
+.modal {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    z-index: 1050;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--cor-superficie-escura);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: var(--sombra-padrao);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--cor-texto-secundario);
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+/* --- Formulários --- */
+/* Estilos do Formulário no Modal */
+#edit-profile-form {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#edit-profile-form label {
+    font-size: 0.9rem;
+    color: var(--cor-texto-secundario);
+}
+
+#edit-profile-form input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid var(--cor-borda-escura);
+    background-color: #252525;
+    color: var(--cor-texto-principal);
+    font-size: 1rem;
+}
+
+#edit-profile-form input:disabled {
+    background-color: #333;
+    cursor: not-allowed;
+}
+
+/* --- Botões --- */
+/* Estilos dos Botões */
+.primary-button, .secondary-button {
+    padding: 12px;
+    border-radius: 4px;
+    border: none;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.primary-button {
+    background-color: var(--cor-primaria);
+    color: #121212; /* Cor escura para contraste com o fundo claro */
+}
+
+.primary-button:hover {
+    background-color: #b8de00; /* Tom mais escuro da cor primária */
+}
+
+.secondary-button {
+    background-color: transparent;
+    color: var(--cor-primaria);
+    border: 1px solid var(--cor-primaria);
+}
+
+.secondary-button:hover {
+    background-color: rgba(211, 252, 0, 0.1); /* Fundo baseado na nova cor primária */
+}
+
+/* --- Mensagens de Feedback --- */
+/* Mensagens de Feedback */
+.form-message {
+    text-align: center;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    display: none; /* Escondido por padrão */
+}
+
+.form-message.success {
+    background-color: #28a745;
+    color: white;
+}
+
+.form-message.error {
+    background-color: #cf6679;
+    color: white;
+}
+
+/* ==========================================================================
+   6. ANIMAÇÕES GLOBAIS E KEYFRAMES
+   ========================================================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animação de Fade-in para as páginas internas */
+html.fade-in-page {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* --- Animação de Expansão dos Cards (Técnica FLIP) --- */
+
+/* Transição suave para os cards no estado normal */
+.status-window {
+    /* Usamos uma curva de aceleração suave para a transformação */
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.5s ease;
+}
+
+/* Animação para os cards que se afastam para os lados */
+.status-window.recede-left {
+    transform: translateX(-80px) scale(0.9);
+    opacity: 0.3;
+}
+
+.status-window.recede-right {
+    transform: translateX(80px) scale(0.9);
+    opacity: 0.3;
+}
+
+/* Estado final do card expandido */
+.status-window.expanding {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 90vw;
+    max-width: 800px;
+    height: 80vh;
+    max-height: 600px;
+    z-index: 1000;
+    cursor: default;
+    transform: translate(-50%, -50%);
+    /* A transição aqui garante que a reorganização interna também seja suave */
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.status-window.expanding .window-header,
+.status-window.expanding .window-title,
+.status-window.expanding .window-icon {
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Reorganização do cabeçalho no estado expandido */
+.status-window.expanding .window-header {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--cor-borda-escura);
+}
+
+.status-window.expanding .window-title {
+    font-size: 1.5rem;
+    padding: 0;
+    border-bottom: none;
+}
+
+.status-window.expanding .window-icon {
+    font-size: 1.5rem;
+    margin: 0 0 0 1rem;
+    flex-grow: 0;
+}
+
+/* Overlay de fundo quando a animação está ativa */
+body.card-expanding-active::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.site-logo-bottom {
+    max-width: 750px;
+    width: 100%; /* Garante que a imagem não ultrapasse o container em telas menores */
+    opacity: 0.7;
+}
+
+/* ==========================================================================
+   7. ESTILOS DA PÁGINA INICIAL (CARDS DE STATUS)
+   ========================================================================== */
+
+/* Container para as três janelas de status */
+.status-windows-container {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem; /* Espaço entre as janelas */
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Estilo da janela de status individual */
+.status-window {
+    flex: 1; /* Faz com que todas as janelas compartilhem o espaço igualmente */
+    background-color: #1a1d21; /* Um cinza escuro, ligeiramente azulado */
+    border: 1px solid #4a4a4a;
+    border-radius: 15px; /* Bordas arredondadas */
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6); /* Sombra */
+    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.6s ease-in-out, border-color 0.3s;
+    min-height: 230px; /* Garante uma forma vertical/retrato */
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+/* Efeito de zoom e brilho ao passar o mouse */
+.status-window:not(.expanding):hover {
+    transform: translateY(-10px) scale(1.03); /* Efeito de "zoom" e elevação */
+    box-shadow: 0 8px 30px rgba(211, 252, 0, 0.25); /* Brilho verde neon */
+    border-color: var(--cor-primaria);
+}
+
+/* Novo container para o cabeçalho do card (título + ícone) */
+.window-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Estilo do título da janela */
+.status-window .window-title {
+    color: var(--cor-primaria); /* Cor de destaque verde neon */
+    font-size: 1.2rem;
+    margin: 0 0 1rem 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #4a4a4a;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Estilo para o container do ícone dentro do card */
+.window-icon {
+    flex-grow: 1; /* Faz o ícone ocupar o espaço vertical disponível */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem; /* Tamanho do ícone */
+    color: #e0e0e0; /* Um branco suave para não competir com o título */
+    transition: font-size 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55), margin 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Estilo para a foto de perfil no menu */
+.profile-picture {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover; /* Garante que a imagem preencha o círculo sem distorcer */
+    border: 2px solid var(--cor-primaria); /* Borda de destaque opcional */
+    background-color: #333; /* Cor de fundo caso a imagem não carregue */
+}
+
+/* --- Editor de Foto de Perfil no Modal --- */
+.profile-picture-editor {
+    position: relative;
+    width: 120px; /* Tamanho maior para o modal */
+    height: 120px;
+    margin: 0 auto 1.5rem; /* Centraliza o editor */
+}
+
+#modal-profile-picture {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--cor-primaria);
+}
+
+/* Container para o Cropper.js */
+.cropper-container {
+    max-height: 40vh; /* Limita a altura do editor de imagem */
+    margin-bottom: 1rem;
+}
+
+.upload-label {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background-color: var(--cor-primaria);
+    color: #121212; /* Cor escura para contraste */
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 2px solid #1a1d21; /* Borda para separar do fundo */
+    transition: transform 0.2s ease;
+}
+
+.upload-label:hover {
+    transform: scale(1.15);
+}
+
+/* Classe de acessibilidade */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================================================
+   8. MEDIA QUERIES (ESTILOS RESPONSIVOS)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 1.5rem 1rem; /* Reduz o padding em telas menores */
+    }
+
+    /* Empilha os cards de status na página inicial */
+    .status-windows-container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
